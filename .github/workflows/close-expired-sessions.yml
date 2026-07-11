@@ -12,8 +12,13 @@ name: close-expired-sessions
 # Note: scheduled runs only fire on the default branch, and may be delayed under load.
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # Scheduled sweep is DISABLED to stop failing runs from spamming notifications.
+  # Every run failed because the repo has no CRON_SECRET secret / APP_URL variable
+  # (or the app isn't deployed), so curl -f exited non-zero on each 15-min run.
+  # To re-enable: set secret CRON_SECRET and variable APP_URL under
+  # Settings > Secrets and variables > Actions, then uncomment the two lines below.
+  # schedule:
+  #   - cron: "*/15 * * * *"
   workflow_dispatch: {} # allow manual runs from the Actions tab
 
 jobs:
